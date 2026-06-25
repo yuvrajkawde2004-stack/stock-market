@@ -1,0 +1,23 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: stock-dev-app
+  namespace: stockmarket
+  labels:
+    app: stockmarket
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stockmarket
+  template:
+    metadata:
+      labels:
+        app: stockmarket
+    spec:
+      containers:
+        - name: stockmarket
+          image: yuvarajkawade/stockmarket:latest
+          ports:
+            - containerPort: 80
